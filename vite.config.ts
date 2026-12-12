@@ -2,6 +2,9 @@ import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
+  // GitHub Pages раздаёт проект из подпапки /<repo>/, поэтому пути к ассетам
+  // должны быть относительными, а не от корня домена
+  base: './',
   plugins: [vue()],
   test: {
     environment: 'jsdom',
